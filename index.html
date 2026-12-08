@@ -802,7 +802,7 @@
       URL.revokeObjectURL(url);
     }
 
-    // 5. RSVP Handling (LocalStorage + Optional Webhook Hook)
+    // 5. RSVP Handling (LocalStorage + /api/rsvp Telegram Notification)
     const STORAGE_KEY = 'wedding_rsvp_belayneh_melikte_v1';
     const rsvpForm = document.getElementById('rsvpForm');
     const rsvpStatus = document.getElementById('rsvpStatus');
@@ -835,7 +835,7 @@
         .join('');
     }
 
-    rsvpForm.addEventListener('submit', (e) => {
+    rsvpForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const name = document.getElementById('guestName').value.trim();
       const phone = document.getElementById('guestPhone').value.trim();
@@ -851,12 +851,22 @@
       all.unshift(entry);
       localStorage.setItem(STORAGE_KEY, JSON.stringify(all));
 
-      // Optional: Send to Google Apps Script / Formspree endpoint if configured
-      // const WEBHOOK_URL = '';
-      // if (WEBHOOK_URL) fetch(WEBHOOK_URL, { method: 'POST', body: JSON.stringify(entry) });
-
       rsvpStatus.className = 'status-msg success';
       rsvpStatus.textContent = `አመሰግናለሁ ${name}! መልዕክትዎ ተመዝግቧል። / Thank you ${name}, your RSVP has been saved!`;
+
+      try {
+        const res = await fetch('/api/rsvp', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, phone, attendance, count, events, wish })
+        });
+        if (!res.ok) {
+          rsvpStatus.textContent += ' (ማስታወሻ፡ ወደ Telegram መላክ አልተሳካም)';
+        }
+      } catch {
+        rsvpStatus.textContent += ' (ማስታወሻ፡ የኔትወርክ/አገልጋይ ችግር ስላጋጠመ ወደ Telegram አልደረሰም)';
+      }
+
       rsvpForm.reset();
       if (guestParam) document.getElementById('guestName').value = guestParam;
       if (rsvpList.style.display === 'block') renderRSVPs();
