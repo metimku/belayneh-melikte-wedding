@@ -110,7 +110,27 @@
       font-weight: 600;
       box-shadow: var(--shadow-gold);
     }
+box-shadow: var(--shadow-gold);
+}
 
+.invite-heading {
+  text-align: center;
+  margin: 24px auto 12px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #f5d37c; /* ከወርቃማው ገጽ ጋር የሚስማማ */
+  letter-spacing: 0.4px;
+}
+
+.invite-heading .en-sub {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.85rem;
+  font-weight: 400;
+  opacity: 0.85;
+}
+
+/* Hero Section - Golden Dominant */
     /* Hero Section - Golden Dominant */
     .hero {
       background: linear-gradient(145deg, #4a370c 0%, #2b1f06 50%, #3d2d09 100%);
@@ -892,14 +912,19 @@
       const baseUrl = `${window.location.origin}${window.location.pathname}`;
       const finalUrl = guest ? `${baseUrl}?name=${encodeURIComponent(guest)}` : baseUrl;
 
+
+      const shareMessage = `የደስታችንን ቀን አብረን እናክብር 💍✨
+      ልዩ መልዕክት እዚህ ይጠብቅዎታል 👇
+${finalUrl}`;
+
+
       try {
-        await navigator.clipboard.writeText(finalUrl);
+       await navigator.clipboard.writeText(shareMessage);
       } catch {
         const temp = document.createElement('input');
-        temp.value = finalUrl;
         document.body.appendChild(temp);
         temp.select();
-        document.execCommand('copy');
+       temp.value = shareMessage;
         document.body.removeChild(temp);
       }
 
