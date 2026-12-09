@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>በላይነህ እና መልዕክተ | የቅዱስ ቁርባንና የቤተክርስቲያን ሥነ-ሥርዓት ጥሪ — Tir 2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --white-pure: #ffffff;
+      --cream-bg: #faf6f0;
+      --cream-soft: #f3ebe0;
+      --brown-dark: #3b2314;
+      --brown-main: #5c3a21;
+      --brown-warm: #7a4f30;
+      --brown-muted: #8c6d53;
+      --gold-accent: #b88a44;
+      --border-brown: rgba(92, 58, 33, 0.24);
+      --brown-grad: linear-gradient(135deg, #5c3a21 0%, #3b2314 100%);
+      --radius: 18px;
+      --shadow-soft: 0 12px 32px rgba(59, 35, 20, 0.10);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans Ethiopic', 'Poppins', sans-serif;
+      background-color: var(--cream-bg);
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(184, 138, 68, 0.14), transparent 46%),
+        radial-gradient(circle at 85% 22%, rgba(92, 58, 33, 0.08), transparent 48%),
+        radial-gradient(circle at 50% 88%, rgba(184, 138, 68, 0.12), transparent 55%);
+      color: var(--brown-dark);
+      line-height: 1.7;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 22px 16px 64px;
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .badge-sacred {
+      background: var(--brown-grad);
+      color: var(--white-pure);
+      font-weight: 600;
+      font-size: 0.8rem;
+      padding: 6px 15px;
+      border-radius: 999px;
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 14px rgba(59, 35, 20, 0.18);
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: var(--white-pure);
+      border: 1px solid var(--border-brown);
+      border-radius: 999px;
+      padding: 3px;
+      box-shadow: 0 2px 10px rgba(59, 35, 20, 0.06);
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: var(--brown-muted);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: 0.2s;
+    }
+
+    .lang-btn.active {
+      background: var(--brown-grad);
+      color: var(--white-pure);
+      font-weight: 600;
+    }
+
+    /* Personalized Guest Banner */
+    .guest-banner {
+      display: none;
+      background: var(--white-pure);
+      color: var(--brown-dark);
+      border: 1.5px solid var(--brown-warm);
+      border-left: 6px solid var(--brown-main);
+      padding: 15px 20px;
+      border-radius: var(--radius);
+      margin-bottom: 22px;
+      text-align: center;
+      font-weight: 600;
+      box-shadow: var(--shadow-soft);
+    }
+
+    /* Hero Card - White & Brown Sacred Theme */
+    .hero {
+      background: var(--white-pure);
+      border: 2px solid var(--brown-main);
+      border-radius: 26px;
+      padding: 42px 26px;
+      text-align: center;
+      position: relative;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 28px;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 9px;
+      border: 1px solid rgba(92, 58, 33, 0.28);
+      border-radius: 20px;
+      pointer-events: none;
+    }
+
+    .hero-kicker {
+      color: var(--brown-warm);
+      font-size: 0.95rem;
+      letter-spacing: 0.8px;
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    .scripture-quote {
+      max-width: 630px;
+      margin: 0 auto 20px;
+      padding: 13px 18px;
+      background: var(--cream-bg);
+      border-left: 3px solid var(--brown-main);
+      border-right: 3px solid var(--brown-main);
+      border-radius: 12px;
+      color: var(--brown-dark);
+      font-size: 0.94rem;
+    }
+
+    .scripture-quote cite {
+      display: block;
+      margin-top: 4px;
+      font-style: normal;
+      font-size: 0.82rem;
+      color: var(--brown-warm);
+      font-weight: 700;
+    }
+
+    .couple-names {
+      font-family: 'Noto Sans Ethiopic', 'Playfair Display', serif;
+      font-size: clamp(1.85rem, 5vw, 2.95rem);
+      font-weight: 700;
+      color: var(--brown-dark);
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+
+    .couple-en {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(1.08rem, 2.5vw, 1.4rem);
+      color: var(--brown-warm);
+      margin-bottom: 18px;
+    }
+
+    .sacred-note {
+      max-width: 640px;
+      margin: 0 auto 22px;
+      background: var(--cream-soft);
+      border: 1px dashed var(--brown-warm);
+      border-radius: 14px;
+      padding: 15px 18px;
+      color: var(--brown-dark);
+      font-size: 0.96rem;
+    }
+
+    /* Section Headings */
+    .section-title {
+      text-align: center;
+      margin: 32px 0 16px;
+    }
+
+    .section-title h2 {
+      font-size: 1.45rem;
+      color: var(--brown-dark);
+      display: inline-block;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--brown-main);
+    }
+
+    .section-title p {
+      color: var(--brown-muted);
+      font-size: 0.9rem;
+      margin-top: 6px;
+    }
+
+    /* Church Event Card */
+    .event-card {
+      background: var(--white-pure);
+      border: 1.5px solid var(--brown-main);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .event-tag {
+      display: inline-block;
+      background: var(--brown-grad);
+      color: var(--white-pure);
+      font-weight: 600;
+      font-size: 0.78rem;
+      padding: 5px 13px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .event-card h3 {
+      color: var(--brown-dark);
+      font-size: 1.3rem;
+      margin-bottom: 14px;
+    }
+
+    .detail-row {
+      margin-bottom: 9px;
+      font-size: 0.96rem;
+      color: var(--brown-dark);
+    }
+
+    .detail-row strong {
+      color: var(--brown-warm);
+    }
+
+    /* Countdown */
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 20px 0;
+    }
+
+    .time-box {
+      background: var(--cream-bg);
+      border: 1px solid var(--border-brown);
+      border-radius: 12px;
+      padding: 11px 4px;
+      text-align: center;
+    }
+
+    .time-box span {
+      display: block;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--brown-dark);
+    }
+
+    .time-box small {
+      font-size: 0.74rem;
+      color: var(--brown-muted);
+    }
+
+    /* Buttons */
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .btn-brown {
+      flex: 1;
+      min-width: 145px;
+      text-align: center;
+      text-decoration: none;
+      background: var(--brown-grad);
+      color: var(--white-pure);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-brown:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(59, 35, 20, 0.22);
+    }
+
+    .btn-outline-brown {
+      flex: 1;
+      min-width: 145px;
+      text-align: center;
+      text-decoration: none;
+      background: var(--white-pure);
+      color: var(--brown-dark);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 11px 16px;
+      border-radius: 12px;
+      border: 1.5px solid var(--brown-main);
+      cursor: pointer;
+      font-family: inherit;
+      transition: 0.2s;
+    }
+
+    .btn-outline-brown:hover {
+      background: var(--cream-soft);
+    }
+
+    /* Panels & Form */
+    .panel-card {
+      background: var(--white-pure);
+      border: 1.5px solid var(--border-brown);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow-soft);
+      margin-top: 18px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.9rem;
+      color: var(--brown-dark);
+      font-weight: 600;
+    }
+
+    input, select, textarea {
+      background: var(--cream-bg);
+      border: 1px solid var(--border-brown);
+      border-radius: 10px;
+      padding: 11px 13px;
+      color: var(--brown-dark);
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--brown-main);
+      background: var(--white-pure);
+      box-shadow: 0 0 0 2px rgba(92, 58, 33, 0.14);
+    }
+
+    .status-msg {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      display: none;
+      font-size: 0.92rem;
+    }
+
+    .status-msg.success {
+      display: block;
+      background: var(--cream-soft);
+      border: 1px solid var(--brown-main);
+      color: var(--brown-dark);
+      font-weight: 600;
+    }
+
+    .invite-heading {
+      text-align: center;
+      margin: 30px auto 10px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--brown-dark);
+    }
+
+    .invite-heading .en-sub {
+      display: block;
+      margin-top: 3px;
+      font-size: 0.86rem;
+      font-weight: 400;
+      color: var(--brown-muted);
+    }
+
+    .link-box {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .link-box input {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      color: var(--brown-muted);
+      font-size: 0.86rem;
+    }
+
+    .en-sub {
+      display: block;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.84em;
+      opacity: 0.9;
+    }
+
+    body.mode-am .en-only,
+    body.mode-am .en-sub {
+      display: none;
+    }
+
+    body.mode-en .am-only {
+      display: none;
+    }
+  </style>
+</head>
+<body class="mode-both">
+  <div class="container">
+    <!-- Top Controls -->
+    <div class="topbar">
+      <div class="badge-sacred">✝ የቅዱስ ቁርባንና የቤተክርስቲያን ጥሪ • SPECIAL INVITATION</div>
+      <div class="lang-switch" role="group" aria-label="Language Switcher">
+        <button type="button" class="lang-btn" data-lang="am">አማርኛ</button>
+        <button type="button" class="lang-btn active" data-lang="both">Both</button>
+        <button type="button" class="lang-btn" data-lang="en">English</button>
+      </div>
+    </div>
+
+    <!-- Personalized Guest Banner -->
+    <div id="guestBanner" class="guest-banner"></div>
+
+    <!-- Hero Card -->
+    <header class="hero">
+      <!-- Orthodox Cross & Wedding Rings SVG -->
+      <svg width="84" height="64" viewBox="0 0 120 88" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="margin-bottom: 10px;">
+        <path d="M60 6V40M46 18H74" stroke="#5C3A21" stroke-width="4.5" stroke-linecap="round" />
+        <circle cx="48" cy="60" r="17" stroke="#7A4F30" stroke-width="3.5" />
+        <circle cx="72" cy="60" r="17" stroke="#3B2314" stroke-width="3.5" />
+      </svg>
+
+      <div class="hero-kicker">
+        <span class="am-only">በቅዱስ ቁርባን ሥነ-ሥርዓት ተገኝተው እንዲያጅቡን የተላከ ልዩ የቤተክርስቲያን ጥሪ</span>
+        <span class="en-sub en-only">Special Church &amp; Holy Matrimony Accompaniment Invitation</span>
+      </div>
+
+      <blockquote class="scripture-quote">
+        <span class="am-only">
+          “እግዚአብሔር ያጣመረውን ሰው አይለየውም”
+          <cite>— ማቴዎስ 19፡6</cite>
+        </span>
+        <span class="en-sub en-only">
+          “Therefore what God has joined together, let no one separate.” — Matthew 19:6
+        </span>
+      </blockquote>
+
+      <h1 class="couple-names">አቶ በላይነህ አዲስ &amp; ወ/ሪት መልዕክተ ዮሐንስ</h1>
+      <div class="couple-en">Mr. Belayneh Addis &amp; Miss. Melikte Yohannes</div>
+
+      <div class="sacred-note">
+        <span class="am-only">
+          በቤተክርስቲያን በቅዱስ ቁርባን የጋብቻ ቃል ኪዳናችንን ስንፈጽም፣ ከጎናችን ሆነው በጸሎትና በፍቅር እንዲያጅቡን በተለየ ክብር ጠርተንዎታል። የእርስዎ በዕለቱ መገኘት ለእኛ ትልቅ በረከት ነው።
+        </span>
+        <span class="en-sub en-only" style="margin-top: 6px;">
+          As we unite in Holy Matrimony before God, we warmly invite you among our closest loved ones to stand beside us, accompany us, and share in this sacred blessing.
+        </span>
+      </div>
+
+      <div class="btn-group" style="justify-content: center; max-width: 380px; margin: 0 auto;">
+        <a href="#rsvp-section" class="btn-brown">
+          መገኘትዎን ያረጋግጡ <span class="en-sub">Confirm Accompaniment</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Church Ceremony Details -->
+    <div class="section-title">
+      <h2>
+        የቤተክርስቲያን ሥነ-ሥርዓት ቀን እና ቦታ <span class="en-sub">Church Ceremony Date &amp; Venue</span>
+      </h2>
+      <p>
+        <span class="am-only">የቅዱስ ቁርባን እና የአጃቢዎች መገናኛ ዝርዝር</span>
+        <span class="en-sub en-only">Holy Matrimony Schedule &amp; Location</span>
+      </p>
+    </div>
+
+    <article class="event-card">
+      <span class="event-tag">⛪ CHURCH CEREMONY • ጥር 2</span>
+      <h3>የቅዱስ ቁርባን ሥነ-ሥርዓት <span class="en-sub">Holy Matrimony &amp; Church Service</span></h3>
+
+      <div class="detail-row">
+        <strong>ቀን / Date:</strong> ጥር 2 / 2019 ዓ.ም <span class="en-sub">(January 10, 2027)</span>
+      </div>
+      <div class="detail-row">
+        <strong>ሰዓት / Time:</strong> ሌሊት 9፡00 ሰዓት <span class="en-sub">(3:00 AM EAT)</span>
+      </div>
+      <div class="detail-row">
+        <strong>ቦታ / Venue:</strong> ካዛንቺስ ቅዱስ ኡራኤል ቤተክርስቲያን <span class="en-sub">(Kasanchis St. Urael Church, Addis Ababa)</span>
+      </div>
+
+      <div class="countdown" id="countdown-church">
+        <div class="time-box"><span class="days">--</span><small>ቀን / Days</small></div>
+        <div class="time-box"><span class="hours">--</span><small>ሰዓት / Hrs</small></div>
+        <div class="time-box"><span class="mins">--</span><small>ደቂቃ / Min</small></div>
+        <div class="time-box"><span class="secs">--</span><small>ሰከንድ / Sec</small></div>
+      </div>
+
+      <div class="btn-group">
+        <a
+          class="btn-brown"
+          target="_blank"
+          rel="noopener noreferrer"
+          href="https://www.google.com/maps/search/?api=1&query=St+Urael+Church+Kasanchis+Addis+Ababa"
+        >
+          Google Maps <span class="en-sub">Open Church Location</span>
+        </a>
+        <button type="button" class="btn-outline-brown" onclick="downloadChurchICS()">
+          Calendar (.ics) <span class="en-sub">Save Tir 2 Date</span>
+        </button>
+      </div>
+    </article>
+
+    <!-- RSVP Form Section -->
+    <section id="rsvp-section" class="section-title">
+      <h2>
+        በጥር 2 እንደሚያጅቡን ያረጋግጡ <span class="en-sub">Confirm Your Attendance (Tir 2)</span>
+      </h2>
+      <p>
+        <span class="am-only">የአጃቢዎችን ዝግጅት በሚገባ ለማስተናገድ መገኘትዎን ያሳውቁን</span>
+        <span class="en-sub en-only">Kindly confirm your presence for the church ceremony</span>
+      </p>
+    </section>
+
+    <div class="panel-card">
+      <form id="rsvpForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="guestName">ሙሉ ስም / Full Name *</label>
+            <input type="text" id="guestName" name="guestName" required placeholder="ለምሳሌ፡ አበበ በቀለ / Abebe Bekele" />
+          </div>
+
+          <div class="form-group">
+            <label for="guestPhone">ስልክ ቁጥር / Phone Number</label>
+            <input type="tel" id="guestPhone" name="guestPhone" placeholder="+251 9..." />
+          </div>
+
+          <div class="form-group">
+            <label for="attendance">መገኘትዎን ያረጋግጡ / Attendance *</label>
+            <select id="attendance" name="attendance" required>
+              <option value="Attending (Tir 2 Church)">በደስታ ተገኝቼ አጅባለሁ / Joyfully Attending &amp; Accompanying</option>
+              <option value="Not Attending (Tir 2 Church)">ይቅርታ መገኘት አልችልም / Regretfully Unable to Attend</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="guestCount">የሚመጡ ሰዎች ብዛት / Number of Guests</label>
+            <select id="guestCount" name="guestCount">
+              <option value="1">1 ሰው / 1 Guest</option>
+              <option value="2">2 ሰዎች / 2 Guests</option>
+              <option value="3">3 ሰዎች / 3 Guests</option>
+            </select>
+          </div>
+
+          <div class="form-group full">
+            <label for="wishMessage">ለሙሽሮቹ የጸሎትና የምርቃት መልዕክት / Blessing &amp; Wishes</label>
+            <textarea id="wishMessage" name="wishMessage" rows="3" placeholder="እግዚአብሔር ትዳራችሁን ይባርክ! / May God bless your marriage!"></textarea>
+          </div>
+        </div>
+
+        <div class="btn-group" style="margin-top: 18px;">
+          <button type="submit" class="btn-brown">
+            ማረጋገጫ ላክ / Submit RSVP
+          </button>
+        </div>
+      </form>
+
+      <div id="rsvpStatus" class="status-msg"></div>
+    </div>
+
+    <!-- Personal Invite Link Generator for Tir 2 Accompaniment -->
+    <p class="invite-heading">
+      ለጥር 2 አጃቢዎች ልዩ ሊንክ ይፍጠሩ
+      <span class="en-sub">Generate Personal Link for Tir 2 Guests</span>
+    </p>
+    <div class="panel-card">
+      <label for="inviteeInput">
+        የልዩ እንግዳውን ስም ያስገቡ <span class="en-sub">Enter Guest Name</span>
+      </label>
+      <div class="link-box">
+        <input type="text" id="inviteeInput" placeholder="ለምሳሌ፡ ዳዊት / Dawit" />
+        <button type="button" id="copyLinkBtn" class="btn-brown" style="flex: 0 0 auto;">
+          ሊንክ Copy አድርግ <span class="en-sub">Copy Link</span>
+        </button>
+      </div>
+      <div id="copyFeedback" class="status-msg"></div>
+    </div>
+
+    <footer>
+      በላይነህ አዲስ &amp; መልዕክተ ዮሐንስ • የቅዱስ ቁርባን ሥነ-ሥርዓት • ጥር 2 / 2019 ዓ.ም
+    </footer>
+  </div>
+
+  <script>
+    // 1. Language Mode Toggle
+    const langButtons = document.querySelectorAll('.lang-btn');
+    langButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        langButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.body.className = `mode-${btn.dataset.lang}`;
+      });
+    });
+
+    // 2. Personalized Guest Greeting (?name=...)
+    const params = new URLSearchParams(window.location.search);
+    const guestParam = (params.get('name') || params.get('guest') || '').trim();
+    const guestBanner = document.getElementById('guestBanner');
+    if (guestParam) {
+      guestBanner.style.display = 'block';
+      guestBanner.innerHTML = `✝ ውድ <strong>${escapeHTML(guestParam)}</strong>፣ በጥር 2 የቅዱስ ቁርባን ሥነ-ሥርዓታችን ላይ ተገኝተው እንዲያጅቡን በተለየ ክብር ጠርተንዎታል! <span style="display:block;font-size:0.85rem;font-weight:400;margin-top:3px;">Dear <strong>${escapeHTML(guestParam)}</strong>, you are specially invited to accompany us at our Church Ceremony!</span>`;
+      const nameInput = document.getElementById('guestName');
+      if (nameInput && !nameInput.value) nameInput.value = guestParam;
+    }
+
+    // 3. Countdown Timer for Tir 2, 2019 (Jan 10, 2027 at 3:00 AM EAT)
+    const churchTarget = new Date('2027-01-10T03:00:00+03:00').getTime();
+
+    function tickCountdown() {
+      const el = document.getElementById('countdown-church');
+      if (!el) return;
+      const diff = churchTarget - Date.now();
+      if (diff <= 0) {
+        el.innerHTML = '<div class="time-box" style="grid-column:1/-1;"><span>✝ ዛሬ ነው! / Today!</span></div>';
+        return;
+      }
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      el.querySelector('.days').textContent = String(days).padStart(2, '0');
+      el.querySelector('.hours').textContent = String(hours).padStart(2, '0');
+      el.querySelector('.mins').textContent = String(mins).padStart(2, '0');
+      el.querySelector('.secs').textContent = String(secs).padStart(2, '0');
+    }
+    tickCountdown();
+    setInterval(tickCountdown, 1000);
+
+    // 4. Calendar (.ics) Download for Tir 2
+    function downloadChurchICS() {
+      const icsContent = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Belayneh & Melikte Holy Matrimony//EN',
+        'BEGIN:VEVENT',
+        'DTSTART:20270110T000000Z',
+        'DTEND:20270110T030000Z',
+        'SUMMARY:Holy Matrimony (Tir 2) - Belayneh & Melikte',
+        'LOCATION:St. Urael Church, Kasanchis, Addis Ababa',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Belayneh-Melikte-Tir2-Church.ics';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // 5. RSVP Submission -> Sends to /api/rsvp (Telegram)
+    const rsvpForm = document.getElementById('rsvpForm');
+    const rsvpStatus = document.getElementById('rsvpStatus');
+
+    rsvpForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('guestName').value.trim();
+      const phone = document.getElementById('guestPhone').value.trim();
+      const attendance = document.getElementById('attendance').value;
+      const count = document.getElementById('guestCount').value;
+      const wish = document.getElementById('wishMessage').value.trim();
+      const events = ['⛪ Church Special Accompaniment (ጥር 2 / Jan 10)'];
+
+      if (!name) return;
+
+      rsvpStatus.className = 'status-msg success';
+      rsvpStatus.textContent = `እግዚአብሔር ይስጥልን ${name}! የጥር 2 አጃቢነት ማረጋገጫዎ ተልኳል። / Thank you ${name}, your Tir 2 RSVP is confirmed!`;
+
+      try {
+        const res = await fetch('/api/rsvp', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, phone, attendance, count, events, wish })
+        });
+        if (!res.ok) {
+          rsvpStatus.textContent += ' (ማስታወሻ፡ ወደ Telegram መላክ አልተሳካም)';
+        }
+      } catch {
+        rsvpStatus.textContent += ' (ማስታወሻ፡ የኔትወርክ ችግር ስላጋጠመ ወደ Telegram አልደረሰም)';
+      }
+
+      rsvpForm.reset();
+      if (guestParam) document.getElementById('guestName').value = guestParam;
+    });
+
+    // 6. Personalized Invite Link Generator
+    const inviteeInput = document.getElementById('inviteeInput');
+    const copyLinkBtn = document.getElementById('copyLinkBtn');
+    const copyFeedback = document.getElementById('copyFeedback');
+
+    copyLinkBtn.addEventListener('click', async () => {
+      const guest = inviteeInput.value.trim();
+      const baseUrl = `${window.location.origin}${window.location.pathname}`;
+      const finalUrl = guest ? `${baseUrl}?name=${encodeURIComponent(guest)}` : baseUrl;
+
+      const shareMessage = `በጥር 2 የቅዱስ ቁርባንና የቤተክርስቲያን ሥነ-ሥርዓታችን ላይ ተገኝተው እንዲያጅቡን በአክብሮት ጠርተንዎታል ✝💍
+ልዩ መልዕክት እዚህ ይጠብቅዎታል 👇
+${finalUrl}`;
+
+      try {
+        await navigator.clipboard.writeText(shareMessage);
+      } catch {
+        const temp = document.createElement('input');
+        temp.value = shareMessage;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+      }
+
+      copyFeedback.className = 'status-msg success';
+      copyFeedback.textContent = `የጥር 2 ልዩ ሊንክ ተቀድቷል (Copied): ${finalUrl}`;
+    });
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+  </script>
+</body>
+</html>
