@@ -790,7 +790,7 @@ box-shadow: var(--shadow-gold);
           (item) => `
           <div class="rsvp-item">
             <strong>${escapeHTML(item.name)}</strong> (${escapeHTML(item.attendance)} • ${escapeHTML(item.count)} guest(s))<br/>
-            <span>Events: ${escapeHTML(item.events.join(', ') || 'None selected')}</span>
+           
             ${item.wish ? `<div style="margin-top:4px;color:#ffe082;">“${escapeHTML(item.wish)}”</div>` : ''}
           </div>`
         )
