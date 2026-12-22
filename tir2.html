@@ -9,18 +9,18 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --white-pure: #ffffff;
-      --cream-bg: #f9f3f4;
-      --cream-soft: #f2e5e8;
-      --brown-dark: #4a1c24;
-      --brown-main: #6b2733;
-      --brown-warm: #8a3948;
-      --brown-muted: #7d5b62;
-      --gold-accent: #b88a44;
-      --border-brown: rgba(107, 39, 51, 0.24);
-      --brown-grad: linear-gradient(135deg, #6b2733 0%, #4a1c24 100%);
+      --white-pure: #4a3b12;
+      --cream-bg: #2e250d;
+      --cream-soft: #3a2e10;
+      --brown-dark: #f5d77f;
+      --brown-main: #d4af37;
+      --brown-warm: #e6c667;
+      --brown-muted: #c8b273;
+      --gold-accent: #d4af37;
+      --border-brown: rgba(212, 175, 55, 0.35);
+      --brown-grad: linear-gradient(135deg, #d4af37 0%, #9c7a1e 100%);
       --radius: 18px;
-      --shadow-soft: 0 12px 32px rgba(74, 28, 36, 0.12);
+      --shadow-soft: 0 12px 32px rgba(0, 0, 0, 0.35);
     }
     * {
       box-sizing: border-box;
@@ -32,9 +32,9 @@
       font-family: 'Noto Sans Ethiopic', 'Poppins', sans-serif;
       background-color: var(--cream-bg);
       background-image:
-        radial-gradient(circle at 18% 12%, rgba(184, 138, 68, 0.16), transparent 46%),
-        radial-gradient(circle at 85% 22%, rgba(107, 39, 51, 0.10), transparent 48%),
-        radial-gradient(circle at 50% 88%, rgba(184, 138, 68, 0.12), transparent 55%);
+        radial-gradient(circle at 20% 15%, rgba(212, 175, 55, 0.22), transparent 48%),
+        radial-gradient(circle at 85% 25%, rgba(120, 96, 28, 0.28), transparent 52%),
+        radial-gradient(circle at 50% 90%, rgba(212, 175, 55, 0.14), transparent 55%);
       color: var(--brown-dark);
       line-height: 1.7;
       min-height: 100vh;
@@ -58,13 +58,13 @@
 
     .badge-sacred {
       background: var(--brown-grad);
-      color: var(--white-pure);
+      color: #261e09;
       font-weight: 600;
       font-size: 0.8rem;
       padding: 6px 15px;
       border-radius: 999px;
       letter-spacing: 0.5px;
-      box-shadow: 0 4px 14px rgba(59, 35, 20, 0.18);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
     }
 
     .lang-switch {
@@ -73,7 +73,7 @@
       border: 1px solid var(--border-brown);
       border-radius: 999px;
       padding: 3px;
-      box-shadow: 0 2px 10px rgba(59, 35, 20, 0.06);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
     }
 
     .lang-btn {
@@ -90,7 +90,7 @@
 
     .lang-btn.active {
       background: var(--brown-grad);
-      color: var(--white-pure);
+      color: #261e09;
       font-weight: 600;
     }
 
@@ -109,7 +109,7 @@
       box-shadow: var(--shadow-soft);
     }
 
-    /* Hero Card - White & Brown Sacred Theme */
+    /* Hero Card - Gold & Dark Sacred Theme */
     .hero {
       background: var(--white-pure);
       border: 2px solid var(--brown-main);
@@ -125,7 +125,7 @@
       content: "";
       position: absolute;
       inset: 9px;
-      border: 1px solid rgba(92, 58, 33, 0.28);
+      border: 1px solid rgba(212, 175, 55, 0.32);
       border-radius: 20px;
       pointer-events: none;
     }
@@ -219,7 +219,7 @@
     .event-tag {
       display: inline-block;
       background: var(--brown-grad);
-      color: var(--white-pure);
+      color: #261e09;
       font-weight: 600;
       font-size: 0.78rem;
       padding: 5px 13px;
@@ -285,7 +285,7 @@
       text-align: center;
       text-decoration: none;
       background: var(--brown-grad);
-      color: var(--white-pure);
+      color: #261e09;
       font-weight: 600;
       font-size: 0.9rem;
       padding: 12px 16px;
@@ -298,7 +298,7 @@
 
     .btn-brown:hover {
       transform: translateY(-2px);
-      box-shadow: 0 6px 18px rgba(59, 35, 20, 0.22);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
     }
 
     .btn-outline-brown {
@@ -367,8 +367,8 @@
     input:focus, select:focus, textarea:focus {
       outline: none;
       border-color: var(--brown-main);
-      background: var(--white-pure);
-      box-shadow: 0 0 0 2px rgba(92, 58, 33, 0.14);
+      background: var(--cream-soft);
+      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.22);
     }
 
     .status-msg {
@@ -458,9 +458,9 @@
     <header class="hero">
       <!-- Orthodox Cross & Wedding Rings SVG -->
       <svg width="84" height="64" viewBox="0 0 120 88" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="margin-bottom: 10px;">
-        <path d="M60 6V40M46 18H74" stroke="#5C3A21" stroke-width="4.5" stroke-linecap="round" />
-        <circle cx="48" cy="60" r="17" stroke="#7A4F30" stroke-width="3.5" />
-        <circle cx="72" cy="60" r="17" stroke="#3B2314" stroke-width="3.5" />
+        <path d="M60 6V40M46 18H74" stroke="#d4af37" stroke-width="4.5" stroke-linecap="round" />
+        <circle cx="48" cy="60" r="17" stroke="#e6c667" stroke-width="3.5" />
+        <circle cx="72" cy="60" r="17" stroke="#f5d77f" stroke-width="3.5" />
       </svg>
 
       <div class="hero-kicker">
@@ -752,3 +752,4 @@ ${finalUrl}`;
   </script>
 </body>
 </html>
+```[cite: 2]
