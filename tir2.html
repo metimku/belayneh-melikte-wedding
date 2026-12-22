@@ -46,7 +46,7 @@
     }
 
     .container {
-      max-width: 860px;
+      max-width: 880px;
       margin: 0 auto;
       padding: 22px 16px 64px;
     }
@@ -100,7 +100,6 @@
 
     /* Personalized Guest Banner */
     .guest-banner {
-      display: none;
       background: var(--gold-grad);
       color: var(--text-dark);
       padding: 15px 20px;
@@ -111,12 +110,12 @@
       box-shadow: var(--shadow-gold);
     }
 
-    /* Hero Card - Royal Gold Theme */
+    /* Hero Card */
     .hero {
       background: linear-gradient(145deg, #4a370c 0%, #2b1f06 50%, #3d2d09 100%);
       border: 2px solid var(--gold-bright);
       border-radius: 26px;
-      padding: 42px 26px;
+      padding: 40px 24px;
       text-align: center;
       position: relative;
       box-shadow: 0 20px 52px rgba(255, 224, 130, 0.26);
@@ -180,21 +179,48 @@
       margin-bottom: 18px;
     }
 
-    .sacred-note {
+    .media-pair {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
       max-width: 640px;
       margin: 0 auto 22px;
+    }
+
+    .sacred-media-box {
+      padding: 14px;
+      border-radius: 18px;
+      border: 1.5px solid var(--border-gold);
+      background: linear-gradient(160deg, rgba(212, 175, 55, 0.16), rgba(18, 15, 8, 0.75));
+      text-align: center;
+    }
+
+    .sacred-media-box img {
+      width: 100%;
+      max-height: 240px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 2px solid var(--gold-bright);
+      display: block;
+      margin: 0 auto 10px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
+    }
+
+    .sacred-note {
+      max-width: 680px;
+      margin: 0 auto 20px;
       background: var(--gold-soft-bg);
       border: 1px dashed var(--border-gold);
       border-radius: 14px;
       padding: 15px 18px;
       color: var(--text-light);
       font-size: 0.96rem;
+      text-align: left;
     }
 
-    /* Section Headings */
     .section-title {
       text-align: center;
-      margin: 32px 0 16px;
+      margin: 34px 0 16px;
     }
 
     .section-title h2 {
@@ -211,14 +237,13 @@
       margin-top: 6px;
     }
 
-    /* Church Event Card */
-    .event-card {
-      background: var(--gold-soft-bg);
-      border: 1.5px solid var(--gold-main);
+    .event-card, .panel-card {
+      background: linear-gradient(160deg, #1d1608 0%, #120e06 100%);
+      border: 1.5px solid var(--border-gold);
       border-radius: var(--radius);
-      padding: 28px 24px;
-      backdrop-filter: blur(6px);
+      padding: 26px 24px;
       box-shadow: var(--shadow-gold);
+      margin-top: 18px;
     }
 
     .event-tag {
@@ -232,12 +257,6 @@
       margin-bottom: 12px;
     }
 
-    .event-card h3 {
-      color: var(--gold-bright);
-      font-size: 1.3rem;
-      margin-bottom: 14px;
-    }
-
     .detail-row {
       margin-bottom: 9px;
       font-size: 0.96rem;
@@ -248,7 +267,20 @@
       color: var(--gold-bright);
     }
 
-    /* Countdown */
+    .program-outline {
+      margin-top: 16px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: rgba(18, 15, 8, 0.68);
+      border: 1px solid var(--border-gold);
+    }
+
+    .program-outline ol {
+      margin: 10px 0 0 20px;
+      line-height: 1.9;
+      color: var(--text-light);
+    }
+
     .countdown {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -276,7 +308,6 @@
       color: var(--text-muted);
     }
 
-    /* Buttons */
     .btn-group {
       display: flex;
       flex-wrap: wrap;
@@ -320,21 +351,6 @@
       border: 1px solid var(--gold-main);
       cursor: pointer;
       font-family: inherit;
-      transition: 0.2s;
-    }
-
-    .btn-outline-brown:hover {
-      background: rgba(212, 175, 55, 0.15);
-    }
-
-    /* Panels & Form */
-    .panel-card {
-      background: linear-gradient(160deg, #1d1608 0%, #120e06 100%);
-      border: 1.5px solid var(--border-gold);
-      border-radius: var(--radius);
-      padding: 26px;
-      box-shadow: var(--shadow-gold);
-      margin-top: 18px;
     }
 
     .form-grid {
@@ -391,35 +407,6 @@
       font-weight: 600;
     }
 
-    .invite-heading {
-      text-align: center;
-      margin: 30px auto 10px;
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--gold-bright);
-      letter-spacing: 0.4px;
-    }
-
-    .invite-heading .en-sub {
-      display: block;
-      margin-top: 3px;
-      font-size: 0.86rem;
-      font-weight: 400;
-      color: var(--text-muted);
-    }
-
-    .link-box {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 12px;
-    }
-
-    .link-box input {
-      flex: 1;
-      min-width: 220px;
-    }
-
     footer {
       text-align: center;
       margin-top: 40px;
@@ -446,9 +433,8 @@
 </head>
 <body class="mode-both">
   <div class="container">
-    <!-- Top Controls -->
     <div class="topbar">
-      <div class="badge-sacred">✝ የቅዱስ ቁርባንና የቤተክርስቲያን ጥሪ • SPECIAL INVITATION</div>
+      <div class="badge-sacred">✝ የቅዱስ ቁርባንና የቤተክርስቲያን ጥሪ • MEZMUR ONLY</div>
       <div class="lang-switch" role="group" aria-label="Language Switcher">
         <button type="button" class="lang-btn" data-lang="am">አማርኛ</button>
         <button type="button" class="lang-btn active" data-lang="both">Both</button>
@@ -456,12 +442,14 @@
       </div>
     </div>
 
-    <!-- Personalized Guest Banner -->
-    <div id="guestBanner" class="guest-banner"></div>
+    <div id="guestBanner" class="guest-banner">
+      ✝ ውድ <span id="guestGreetingName">እንግዳችን</span>፣ በቅዱስ ቁርባንና በመንፈሳዊ ፕሮግራማችን ላይ እንዲገኙ በአክብሮት ተጋብዘዋል።
+      <span style="display:block;font-size:0.85rem;font-weight:400;margin-top:3px;">
+        Dear <span id="guestGreetingNameEn">Guest</span>, you are warmly invited to our sacred church ceremony.
+      </span>
+    </div>
 
-    <!-- Hero Card -->
     <header class="hero">
-      <!-- Orthodox Cross & Wedding Rings SVG -->
       <svg width="84" height="64" viewBox="0 0 120 88" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="margin-bottom: 10px;">
         <path d="M60 6V40M46 18H74" stroke="#FFE082" stroke-width="4.5" stroke-linecap="round" />
         <circle cx="48" cy="60" r="17" stroke="#F7DC79" stroke-width="3.5" />
@@ -486,12 +474,28 @@
       <h1 class="couple-names">አቶ በላይነህ አዲስ &amp; ወ/ሪት መልዕክተ ዮሐንስ</h1>
       <div class="couple-en">Mr. Belayneh Addis &amp; Miss. Melikte Yohannes</div>
 
+      <div class="media-pair">
+        <div class="sacred-media-box">
+          <img src="mary-icon.jpg" alt="ቅድስት ድንግል ማርያም / St. Mary Icon" />
+          <div style="font-size:0.86rem; color:var(--gold-bright); font-weight:600;">
+            ✝ የቅዱስ ቁርባንና የመንፈሳዊ ሥርዓት ምልክት
+          </div>
+        </div>
+        <div class="sacred-media-box">
+          <img src="couple-habesha.jpg" alt="ባህላዊ ሙሽሮች / Habesha Couple" />
+          <div style="font-size:0.86rem; color:var(--text-muted); font-weight:600;">
+            ባህላዊ ሙሽሮች • Sacred Union
+          </div>
+        </div>
+      </div>
+
       <div class="sacred-note">
-        <span class="am-only">
-          የአቶ በላይነህ አዲስ እና የወይዘሪት መልዕክተ ዮሐንስ የጋብቻ ሥነ-ሥርዓት በቤተክርስቲያን ተገኝታችሁ እንድትታደሙና የደስታችን ተካፋይ ትሆኑ ዘንድ በልዑል እግዚአብሔር ስም በአክብሮት ጠርተንዎታል።
+        <strong>✝ የፕሮግራሙ ማሳሰቢያ / Church Program Notice:</strong>
+        <span class="am-only" style="display:block; margin-top:4px;">
+          ይህ የጋብቻ ፕሮግራም ሙሉ በሙሉ በቤተክርስቲያን ሥርዓት የሚካሄድ ሲሆን፣ <strong>መዝሙር ብቻ</strong> የሚቀርብበት (ምንም ዓይነት ዘመናዊ ሙዚቃ የሌለበት) መንፈሳዊ ዝግጅት ነው።
         </span>
-        <span class="en-sub en-only" style="margin-top: 6px;">
-          In the name of Almighty God, we cordially invite you to attend the church wedding ceremony of Mr. Belayneh Addis and Miss. Melikte Yohannes and share in our joy.
+        <span class="en-sub en-only" style="margin-top:4px;">
+          Please note that this is a sacred church program with <strong>mezmur only</strong> (no secular music).
         </span>
       </div>
 
@@ -502,12 +506,11 @@
       </div>
     </header>
 
-    <!-- Church Ceremony Details -->
     <div class="section-title">
       <h2>
-        የቅዱስ ቁርባን ጋብቻ ሥነ-ሥርዓት ቀን እና ቦታ <span class="en-sub">Church Ceremony Date &amp; Venue</span>
+        የቅዱስ ቁርባን ጋብቻ ሥነ-ሥርዓት እና የዕለቱ ፕሮግራም
+        <span class="en-sub">Holy Matrimony Date, Venue &amp; Program Outline</span>
       </h2>
-      <p></p>
     </div>
 
     <article class="event-card">
@@ -522,6 +525,16 @@
       </div>
       <div class="detail-row">
         <strong>ቦታ / Venue:</strong> ካዛንቺስ ቅዱስ ኡራኤል ቤተክርስቲያን <span class="en-sub">(Kasanchis St. Urael Church, Addis Ababa)</span>
+      </div>
+
+      <div class="program-outline">
+        <strong style="color:var(--gold-bright);">የዕለቱ ዝግጅቶች ቅደም ተከተል (መዝሙር ብቻ) / Program Outline:</strong>
+        <ol>
+          <li><strong>ዝማሬ:</strong> የሙሽሮቹን አቀባበል በመዝሙርና የመክፈቻ መዝሙራት</li>
+          <li><strong>ትምህርት:</strong> ቃለ እግዚአብሔርና የጋብቻ ምክር</li>
+          <li><strong>ምሳ:</strong> የጋብቻ የምሳ ግብዣ</li>
+          <li><strong>ሌሎች:</strong> ምስጋና፣ የቡራኬ ሥነ-ሥርዓትና መዝጊያ</li>
+        </ol>
       </div>
 
       <div class="countdown" id="countdown-church">
@@ -546,14 +559,10 @@
       </div>
     </article>
 
-    <!-- RSVP Form Section -->
     <section id="rsvp-section" class="section-title">
       <h2>
-        በጋብቻው ዕለት መገኘትዎን ያረጋግጡ <span class="en-sub">Confirm Your Attendance (ጥር)</span>
+        በጋብቻው ዕለት መገኘትዎን ያረጋግጡ <span class="en-sub">Confirm Your Attendance</span>
       </h2>
-      <p>
-        <span class="en-sub en-only">Kindly confirm your presence for the church ceremony</span>
-      </p>
     </section>
 
     <div class="panel-card">
@@ -602,14 +611,12 @@
       <div id="rsvpStatus" class="status-msg"></div>
     </div>
 
-    <!-- Personal Invite Link Generator for Tir 2 Accompaniment -->
     <footer>
       በላይነህ አዲስ &amp; መልዕክተ ዮሐንስ • የቅዱስ ቁርባን ጋብቻ ሥነ-ሥርዓት • ጥር 2 / 2019 ዓ.ም
     </footer>
   </div>
 
   <script>
-    // 1. Language Mode Toggle
     const langButtons = document.querySelectorAll('.lang-btn');
     langButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -619,20 +626,16 @@
       });
     });
 
-    // 2. Personalized Guest Greeting (?name=...)
     const params = new URLSearchParams(window.location.search);
     const guestParam = (params.get('name') || params.get('guest') || '').trim();
-    const guestBanner = document.getElementById('guestBanner');
     if (guestParam) {
-      guestBanner.style.display = 'block';
-      guestBanner.innerHTML = `✝ ውድ <strong>${escapeHTML(guestParam)}</strong>፣ በጥር 2 የቅዱስ ቁርባን ጋብቻ ሥነ-ሥርዓታችን ላይ ተገኝተው እንዲያጅቡን በተለየ ክብር ጠርተንዎታል! <span style="display:block;font-size:0.85rem;font-weight:400;margin-top:3px;">Dear <strong>${escapeHTML(guestParam)}</strong>, you are specially invited to accompany us at our Church Ceremony!</span>`;
+      document.getElementById('guestGreetingName').textContent = guestParam;
+      document.getElementById('guestGreetingNameEn').textContent = guestParam;
       const nameInput = document.getElementById('guestName');
       if (nameInput && !nameInput.value) nameInput.value = guestParam;
     }
 
-    // 3. Countdown Timer for Tir 2, 2019 (Jan 10, 2027 at 3:00 AM EAT)
     const churchTarget = new Date('2027-01-10T03:00:00+03:00').getTime();
-
     function tickCountdown() {
       const el = document.getElementById('countdown-church');
       if (!el) return;
@@ -654,7 +657,6 @@
     tickCountdown();
     setInterval(tickCountdown, 1000);
 
-    // 4. Calendar (.ics) Download for Tir 2
     function downloadChurchICS() {
       const icsContent = [
         'BEGIN:VCALENDAR',
@@ -678,7 +680,6 @@
       URL.revokeObjectURL(url);
     }
 
-    // 5. RSVP Submission -> Sends to /api/rsvp (Telegram)
     const rsvpForm = document.getElementById('rsvpForm');
     const rsvpStatus = document.getElementById('rsvpStatus');
 
@@ -694,7 +695,7 @@
       if (!name) return;
 
       rsvpStatus.className = 'status-msg success';
-      rsvpStatus.textContent = `እግዚአብሔር ይስጥልን ${name}! የጥር 2 አጃቢነት ማረጋገጫዎ ተልኳል። / Thank you ${name}, your Tir 2 RSVP is confirmed!`;
+      rsvpStatus.textContent = `እግዚአብሔር ይስጥልን ${name}! ማረጋገጫዎ ተልኳል። / Thank you ${name}, your RSVP is confirmed!`;
 
       try {
         const res = await fetch('/api/rsvp', {
@@ -712,45 +713,6 @@
       rsvpForm.reset();
       if (guestParam) document.getElementById('guestName').value = guestParam;
     });
-
-    // 6. Personalized Invite Link Generator
-    const inviteeInput = document.getElementById('inviteeInput');
-    const copyLinkBtn = document.getElementById('copyLinkBtn');
-    const copyFeedback = document.getElementById('copyFeedback');
-
-    if (copyLinkBtn && inviteeInput && copyFeedback) {
-      copyLinkBtn.addEventListener('click', async () => {
-        const guest = inviteeInput.value.trim();
-        const baseUrl = `${window.location.origin}${window.location.pathname}`;
-        const finalUrl = guest ? `${baseUrl}?name=${encodeURIComponent(guest)}` : baseUrl;
-
-        const shareMessage = `በጥር 2 የቅዱስ ቁርባን የጋብቻ ሥነ-ሥርዓታችን ላይ ተገኝተው እንዲያጅቡን በአክብሮት ጠርተንዎታል ✝💍
-ልዩ መልዕክት እዚህ ይጠብቅዎታል 👇
-${finalUrl}`;
-
-        try {
-          await navigator.clipboard.writeText(shareMessage);
-        } catch {
-          const temp = document.createElement('input');
-          temp.value = shareMessage;
-          document.body.appendChild(temp);
-          temp.select();
-          document.execCommand('copy');
-          document.body.removeChild(temp);
-        }
-
-        copyFeedback.className = 'status-msg success';
-        copyFeedback.textContent = `የጥር 2 ልዩ ሊንክ ተቀድቷል (Copied): ${finalUrl}`;
-      });
-    }
-
-    function escapeHTML(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
   </script>
 </body>
 </html>
