@@ -9,19 +9,22 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --white-pure: #4a3b12;
-      --cream-bg: #2e250d;
-      --cream-soft: #3a2e10;
-      --brown-dark: #f5d77f;
-      --brown-main: #d4af37;
-      --brown-warm: #e6c667;
-      --brown-muted: #c8b273;
-      --gold-accent: #d4af37;
-      --border-brown: rgba(212, 175, 55, 0.35);
-      --brown-grad: linear-gradient(135deg, #d4af37 0%, #9c7a1e 100%);
+      --gold-bright: #ffe082;
+      --gold-main: #d4af37;
+      --gold-deep: #9e7614;
+      --gold-grad: linear-gradient(135deg, #f7dc79 0%, #d4af37 45%, #b38720 100%);
+      --gold-soft-bg: linear-gradient(160deg, rgba(212, 175, 55, 0.22) 0%, rgba(198, 155, 39, 0.10) 100%);
+      --black-bg: #120f08;
+      --black-card: #15120b;
+      --black-elevated: #1e190f;
+      --text-light: #fff8e1;
+      --text-muted: #e6cf8b;
+      --text-dark: #161105;
+      --border-gold: rgba(247, 220, 121, 0.42);
       --radius: 18px;
-      --shadow-soft: 0 12px 32px rgba(0, 0, 0, 0.35);
+      --shadow-gold: 0 12px 32px rgba(212, 175, 55, 0.18);
     }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -30,16 +33,18 @@
 
     body {
       font-family: 'Noto Sans Ethiopic', 'Poppins', sans-serif;
-      background-color: var(--cream-bg);
+      background-color: var(--black-bg);
       background-image:
-        radial-gradient(circle at 20% 15%, rgba(212, 175, 55, 0.22), transparent 48%),
-        radial-gradient(circle at 85% 25%, rgba(120, 96, 28, 0.28), transparent 52%),
-        radial-gradient(circle at 50% 90%, rgba(212, 175, 55, 0.14), transparent 55%);
-      color: var(--brown-dark);
-      line-height: 1.7;
+        radial-gradient(circle at 20% 10%, rgba(255, 224, 130, 0.34), transparent 48%),
+        radial-gradient(circle at 82% 20%, rgba(247, 220, 121, 0.26), transparent 46%),
+        radial-gradient(circle at 50% 52%, rgba(212, 175, 55, 0.16), transparent 58%),
+        radial-gradient(circle at 50% 90%, rgba(212, 175, 55, 0.24), transparent 55%);
+      color: var(--text-light);
+      line-height: 1.65;
       min-height: 100vh;
       overflow-x: hidden;
     }
+
     .container {
       max-width: 860px;
       margin: 0 auto;
@@ -57,29 +62,28 @@
     }
 
     .badge-sacred {
-      background: var(--brown-grad);
-      color: #261e09;
-      font-weight: 600;
+      background: var(--gold-grad);
+      color: var(--text-dark);
+      font-weight: 700;
       font-size: 0.8rem;
       padding: 6px 15px;
       border-radius: 999px;
       letter-spacing: 0.5px;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 4px 14px rgba(212, 175, 55, 0.3);
     }
 
     .lang-switch {
       display: inline-flex;
-      background: var(--white-pure);
-      border: 1px solid var(--border-brown);
+      background: var(--black-card);
+      border: 1px solid var(--border-gold);
       border-radius: 999px;
       padding: 3px;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
     }
 
     .lang-btn {
       background: transparent;
       border: none;
-      color: var(--brown-muted);
+      color: var(--text-muted);
       padding: 6px 13px;
       border-radius: 999px;
       font-size: 0.8rem;
@@ -89,49 +93,47 @@
     }
 
     .lang-btn.active {
-      background: var(--brown-grad);
-      color: #261e09;
-      font-weight: 600;
+      background: var(--gold-grad);
+      color: var(--text-dark);
+      font-weight: 700;
     }
 
     /* Personalized Guest Banner */
     .guest-banner {
       display: none;
-      background: var(--white-pure);
-      color: var(--brown-dark);
-      border: 1.5px solid var(--brown-warm);
-      border-left: 6px solid var(--brown-main);
+      background: var(--gold-grad);
+      color: var(--text-dark);
       padding: 15px 20px;
       border-radius: var(--radius);
       margin-bottom: 22px;
       text-align: center;
       font-weight: 600;
-      box-shadow: var(--shadow-soft);
+      box-shadow: var(--shadow-gold);
     }
 
-    /* Hero Card - Gold & Dark Sacred Theme */
+    /* Hero Card - Royal Gold Theme */
     .hero {
-      background: var(--white-pure);
-      border: 2px solid var(--brown-main);
+      background: linear-gradient(145deg, #4a370c 0%, #2b1f06 50%, #3d2d09 100%);
+      border: 2px solid var(--gold-bright);
       border-radius: 26px;
       padding: 42px 26px;
       text-align: center;
       position: relative;
-      box-shadow: var(--shadow-soft);
+      box-shadow: 0 20px 52px rgba(255, 224, 130, 0.26);
       margin-bottom: 28px;
     }
 
     .hero::before {
       content: "";
       position: absolute;
-      inset: 9px;
-      border: 1px solid rgba(212, 175, 55, 0.32);
+      inset: 8px;
+      border: 1px solid rgba(255, 224, 130, 0.55);
       border-radius: 20px;
       pointer-events: none;
     }
 
     .hero-kicker {
-      color: var(--brown-warm);
+      color: var(--gold-bright);
       font-size: 0.95rem;
       letter-spacing: 0.8px;
       margin-bottom: 12px;
@@ -142,11 +144,11 @@
       max-width: 630px;
       margin: 0 auto 20px;
       padding: 13px 18px;
-      background: var(--cream-bg);
-      border-left: 3px solid var(--brown-main);
-      border-right: 3px solid var(--brown-main);
+      background: rgba(255, 224, 130, 0.12);
+      border-left: 3px solid var(--gold-bright);
+      border-right: 3px solid var(--gold-bright);
       border-radius: 12px;
-      color: var(--brown-dark);
+      color: #fffbe6;
       font-size: 0.94rem;
     }
 
@@ -155,7 +157,7 @@
       margin-top: 4px;
       font-style: normal;
       font-size: 0.82rem;
-      color: var(--brown-warm);
+      color: var(--gold-bright);
       font-weight: 700;
     }
 
@@ -163,7 +165,9 @@
       font-family: 'Noto Sans Ethiopic', 'Playfair Display', serif;
       font-size: clamp(1.85rem, 5vw, 2.95rem);
       font-weight: 700;
-      color: var(--brown-dark);
+      background: var(--gold-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
       line-height: 1.3;
       margin-bottom: 6px;
     }
@@ -172,18 +176,18 @@
       font-family: 'Playfair Display', serif;
       font-style: italic;
       font-size: clamp(1.08rem, 2.5vw, 1.4rem);
-      color: var(--brown-warm);
+      color: var(--gold-bright);
       margin-bottom: 18px;
     }
 
     .sacred-note {
       max-width: 640px;
       margin: 0 auto 22px;
-      background: var(--cream-soft);
-      border: 1px dashed var(--brown-warm);
+      background: var(--gold-soft-bg);
+      border: 1px dashed var(--border-gold);
       border-radius: 14px;
       padding: 15px 18px;
-      color: var(--brown-dark);
+      color: var(--text-light);
       font-size: 0.96rem;
     }
 
@@ -195,32 +199,33 @@
 
     .section-title h2 {
       font-size: 1.45rem;
-      color: var(--brown-dark);
+      color: var(--gold-bright);
       display: inline-block;
       padding-bottom: 6px;
-      border-bottom: 2px solid var(--brown-main);
+      border-bottom: 2px solid var(--gold-main);
     }
 
     .section-title p {
-      color: var(--brown-muted);
+      color: var(--text-muted);
       font-size: 0.9rem;
       margin-top: 6px;
     }
 
     /* Church Event Card */
     .event-card {
-      background: var(--white-pure);
-      border: 1.5px solid var(--brown-main);
+      background: var(--gold-soft-bg);
+      border: 1.5px solid var(--gold-main);
       border-radius: var(--radius);
       padding: 28px 24px;
-      box-shadow: var(--shadow-soft);
+      backdrop-filter: blur(6px);
+      box-shadow: var(--shadow-gold);
     }
 
     .event-tag {
       display: inline-block;
-      background: var(--brown-grad);
-      color: #261e09;
-      font-weight: 600;
+      background: var(--gold-grad);
+      color: var(--text-dark);
+      font-weight: 700;
       font-size: 0.78rem;
       padding: 5px 13px;
       border-radius: 999px;
@@ -228,7 +233,7 @@
     }
 
     .event-card h3 {
-      color: var(--brown-dark);
+      color: var(--gold-bright);
       font-size: 1.3rem;
       margin-bottom: 14px;
     }
@@ -236,11 +241,11 @@
     .detail-row {
       margin-bottom: 9px;
       font-size: 0.96rem;
-      color: var(--brown-dark);
+      color: var(--text-light);
     }
 
     .detail-row strong {
-      color: var(--brown-warm);
+      color: var(--gold-bright);
     }
 
     /* Countdown */
@@ -252,8 +257,8 @@
     }
 
     .time-box {
-      background: var(--cream-bg);
-      border: 1px solid var(--border-brown);
+      background: var(--black-card);
+      border: 1px solid var(--border-gold);
       border-radius: 12px;
       padding: 11px 4px;
       text-align: center;
@@ -263,12 +268,12 @@
       display: block;
       font-size: 1.3rem;
       font-weight: 700;
-      color: var(--brown-dark);
+      color: var(--gold-bright);
     }
 
     .time-box small {
       font-size: 0.74rem;
-      color: var(--brown-muted);
+      color: var(--text-muted);
     }
 
     /* Buttons */
@@ -284,9 +289,9 @@
       min-width: 145px;
       text-align: center;
       text-decoration: none;
-      background: var(--brown-grad);
-      color: #261e09;
-      font-weight: 600;
+      background: var(--gold-grad);
+      color: var(--text-dark);
+      font-weight: 700;
       font-size: 0.9rem;
       padding: 12px 16px;
       border-radius: 12px;
@@ -298,7 +303,7 @@
 
     .btn-brown:hover {
       transform: translateY(-2px);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 6px 18px rgba(247, 220, 121, 0.35);
     }
 
     .btn-outline-brown {
@@ -306,29 +311,29 @@
       min-width: 145px;
       text-align: center;
       text-decoration: none;
-      background: var(--white-pure);
-      color: var(--brown-dark);
+      background: var(--black-card);
+      color: var(--gold-bright);
       font-weight: 600;
       font-size: 0.9rem;
       padding: 11px 16px;
       border-radius: 12px;
-      border: 1.5px solid var(--brown-main);
+      border: 1px solid var(--gold-main);
       cursor: pointer;
       font-family: inherit;
       transition: 0.2s;
     }
 
     .btn-outline-brown:hover {
-      background: var(--cream-soft);
+      background: rgba(212, 175, 55, 0.15);
     }
 
     /* Panels & Form */
     .panel-card {
-      background: var(--white-pure);
-      border: 1.5px solid var(--border-brown);
+      background: linear-gradient(160deg, #1d1608 0%, #120e06 100%);
+      border: 1.5px solid var(--border-gold);
       border-radius: var(--radius);
       padding: 26px;
-      box-shadow: var(--shadow-soft);
+      box-shadow: var(--shadow-gold);
       margin-top: 18px;
     }
 
@@ -350,25 +355,24 @@
 
     label {
       font-size: 0.9rem;
-      color: var(--brown-dark);
+      color: var(--gold-bright);
       font-weight: 600;
     }
 
     input, select, textarea {
-      background: var(--cream-bg);
-      border: 1px solid var(--border-brown);
+      background: var(--black-bg);
+      border: 1px solid rgba(212, 175, 55, 0.45);
       border-radius: 10px;
       padding: 11px 13px;
-      color: var(--brown-dark);
+      color: var(--text-light);
       font-family: inherit;
       font-size: 0.92rem;
     }
 
     input:focus, select:focus, textarea:focus {
       outline: none;
-      border-color: var(--brown-main);
-      background: var(--cream-soft);
-      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.22);
+      border-color: var(--gold-bright);
+      box-shadow: 0 0 0 2px rgba(247, 220, 121, 0.2);
     }
 
     .status-msg {
@@ -381,9 +385,9 @@
 
     .status-msg.success {
       display: block;
-      background: var(--cream-soft);
-      border: 1px solid var(--brown-main);
-      color: var(--brown-dark);
+      background: rgba(212, 175, 55, 0.2);
+      border: 1px solid var(--gold-bright);
+      color: var(--gold-bright);
       font-weight: 600;
     }
 
@@ -392,7 +396,8 @@
       margin: 30px auto 10px;
       font-size: 1.25rem;
       font-weight: 700;
-      color: var(--brown-dark);
+      color: var(--gold-bright);
+      letter-spacing: 0.4px;
     }
 
     .invite-heading .en-sub {
@@ -400,7 +405,7 @@
       margin-top: 3px;
       font-size: 0.86rem;
       font-weight: 400;
-      color: var(--brown-muted);
+      color: var(--text-muted);
     }
 
     .link-box {
@@ -418,7 +423,7 @@
     footer {
       text-align: center;
       margin-top: 40px;
-      color: var(--brown-muted);
+      color: var(--text-muted);
       font-size: 0.86rem;
     }
 
@@ -458,9 +463,9 @@
     <header class="hero">
       <!-- Orthodox Cross & Wedding Rings SVG -->
       <svg width="84" height="64" viewBox="0 0 120 88" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="margin-bottom: 10px;">
-        <path d="M60 6V40M46 18H74" stroke="#d4af37" stroke-width="4.5" stroke-linecap="round" />
-        <circle cx="48" cy="60" r="17" stroke="#e6c667" stroke-width="3.5" />
-        <circle cx="72" cy="60" r="17" stroke="#f5d77f" stroke-width="3.5" />
+        <path d="M60 6V40M46 18H74" stroke="#FFE082" stroke-width="4.5" stroke-linecap="round" />
+        <circle cx="48" cy="60" r="17" stroke="#F7DC79" stroke-width="3.5" />
+        <circle cx="72" cy="60" r="17" stroke="#D4AF37" stroke-width="3.5" />
       </svg>
 
       <div class="hero-kicker">
@@ -486,7 +491,7 @@
           የአቶ በላይነህ አዲስ እና የወይዘሪት መልዕክተ ዮሐንስ የጋብቻ ሥነ-ሥርዓት በቤተክርስቲያን ተገኝታችሁ እንድትታደሙና የደስታችን ተካፋይ ትሆኑ ዘንድ በልዑል እግዚአብሔር ስም በአክብሮት ጠርተንዎታል።
         </span>
         <span class="en-sub en-only" style="margin-top: 6px;">
-         In the name of Almighty God, we cordially invite you to attend the church wedding ceremony of Mr. Belayneh Addis and Miss. Melikte Yohannes and share in our joy.
+          In the name of Almighty God, we cordially invite you to attend the church wedding ceremony of Mr. Belayneh Addis and Miss. Melikte Yohannes and share in our joy.
         </span>
       </div>
 
@@ -502,10 +507,7 @@
       <h2>
         የቅዱስ ቁርባን ጋብቻ ሥነ-ሥርዓት ቀን እና ቦታ <span class="en-sub">Church Ceremony Date &amp; Venue</span>
       </h2>
-      <p>
-        <sp
-        
-      </p>
+      <p></p>
     </div>
 
     <article class="event-card">
@@ -550,7 +552,6 @@
         በጋብቻው ዕለት መገኘትዎን ያረጋግጡ <span class="en-sub">Confirm Your Attendance (ጥር)</span>
       </h2>
       <p>
-      
         <span class="en-sub en-only">Kindly confirm your presence for the church ceremony</span>
       </p>
     </section>
@@ -602,7 +603,6 @@
     </div>
 
     <!-- Personal Invite Link Generator for Tir 2 Accompaniment -->
-    
     <footer>
       በላይነህ አዲስ &amp; መልዕክተ ዮሐንስ • የቅዱስ ቁርባን ጋብቻ ሥነ-ሥርዓት • ጥር 2 / 2019 ዓ.ም
     </footer>
@@ -718,29 +718,31 @@
     const copyLinkBtn = document.getElementById('copyLinkBtn');
     const copyFeedback = document.getElementById('copyFeedback');
 
-    copyLinkBtn.addEventListener('click', async () => {
-      const guest = inviteeInput.value.trim();
-      const baseUrl = `${window.location.origin}${window.location.pathname}`;
-      const finalUrl = guest ? `${baseUrl}?name=${encodeURIComponent(guest)}` : baseUrl;
+    if (copyLinkBtn && inviteeInput && copyFeedback) {
+      copyLinkBtn.addEventListener('click', async () => {
+        const guest = inviteeInput.value.trim();
+        const baseUrl = `${window.location.origin}${window.location.pathname}`;
+        const finalUrl = guest ? `${baseUrl}?name=${encodeURIComponent(guest)}` : baseUrl;
 
-      const shareMessage = `በጥር 2 የቅዱስ ቁርባን የጋብቻ ሥነ-ሥርዓታችን ላይ ተገኝተው እንዲያጅቡን በአክብሮት ጠርተንዎታል ✝💍
+        const shareMessage = `በጥር 2 የቅዱስ ቁርባን የጋብቻ ሥነ-ሥርዓታችን ላይ ተገኝተው እንዲያጅቡን በአክብሮት ጠርተንዎታል ✝💍
 ልዩ መልዕክት እዚህ ይጠብቅዎታል 👇
 ${finalUrl}`;
 
-      try {
-        await navigator.clipboard.writeText(shareMessage);
-      } catch {
-        const temp = document.createElement('input');
-        temp.value = shareMessage;
-        document.body.appendChild(temp);
-        temp.select();
-        document.execCommand('copy');
-        document.body.removeChild(temp);
-      }
+        try {
+          await navigator.clipboard.writeText(shareMessage);
+        } catch {
+          const temp = document.createElement('input');
+          temp.value = shareMessage;
+          document.body.appendChild(temp);
+          temp.select();
+          document.execCommand('copy');
+          document.body.removeChild(temp);
+        }
 
-      copyFeedback.className = 'status-msg success';
-      copyFeedback.textContent = `የጥር 2 ልዩ ሊንክ ተቀድቷል (Copied): ${finalUrl}`;
-    });
+        copyFeedback.className = 'status-msg success';
+        copyFeedback.textContent = `የጥር 2 ልዩ ሊንክ ተቀድቷል (Copied): ${finalUrl}`;
+      });
+    }
 
     function escapeHTML(str) {
       return String(str)
@@ -752,4 +754,3 @@ ${finalUrl}`;
   </script>
 </body>
 </html>
-```[cite: 2]
