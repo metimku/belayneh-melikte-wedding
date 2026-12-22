@@ -188,34 +188,37 @@
     }
 
     .sacred-media-box {
-      padding: 14px;
+      padding: 12px;
       border-radius: 18px;
       border: 1.5px solid var(--border-gold);
       background: linear-gradient(160deg, rgba(212, 175, 55, 0.16), rgba(18, 15, 8, 0.75));
       text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .sacred-media-box img {
       width: 100%;
-      max-height: 240px;
-      object-fit: cover;
+      aspect-ratio: 3 / 4;
+      max-height: 300px;
+      object-fit: contain;
+      background: rgba(18, 15, 8, 0.45);
       border-radius: 12px;
       border: 2px solid var(--gold-bright);
       display: block;
-      margin: 0 auto 10px;
       box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
     }
 
     .sacred-note {
-      max-width: 680px;
-      margin: 0 auto 20px;
+      max-width: 640px;
+      margin: 0 auto 22px;
       background: var(--gold-soft-bg);
       border: 1px dashed var(--border-gold);
       border-radius: 14px;
       padding: 15px 18px;
       color: var(--text-light);
       font-size: 0.96rem;
-      text-align: left;
     }
 
     .section-title {
@@ -229,12 +232,6 @@
       display: inline-block;
       padding-bottom: 6px;
       border-bottom: 2px solid var(--gold-main);
-    }
-
-    .section-title p {
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      margin-top: 6px;
     }
 
     .event-card, .panel-card {
@@ -257,6 +254,12 @@
       margin-bottom: 12px;
     }
 
+    .event-card h3 {
+      color: var(--gold-bright);
+      font-size: 1.3rem;
+      margin-bottom: 14px;
+    }
+
     .detail-row {
       margin-bottom: 9px;
       font-size: 0.96rem;
@@ -265,20 +268,6 @@
 
     .detail-row strong {
       color: var(--gold-bright);
-    }
-
-    .program-outline {
-      margin-top: 16px;
-      padding: 16px 18px;
-      border-radius: 14px;
-      background: rgba(18, 15, 8, 0.68);
-      border: 1px solid var(--border-gold);
-    }
-
-    .program-outline ol {
-      margin: 10px 0 0 20px;
-      line-height: 1.9;
-      color: var(--text-light);
     }
 
     .countdown {
@@ -434,7 +423,7 @@
 <body class="mode-both">
   <div class="container">
     <div class="topbar">
-      <div class="badge-sacred">✝ የቅዱስ ቁርባንና የቤተክርስቲያን ጥሪ • MEZMUR ONLY</div>
+      <div class="badge-sacred">✝ የቅዱስ ቁርባንና የቤተክርስቲያን ጥሪ • SPECIAL INVITATION</div>
       <div class="lang-switch" role="group" aria-label="Language Switcher">
         <button type="button" class="lang-btn" data-lang="am">አማርኛ</button>
         <button type="button" class="lang-btn active" data-lang="both">Both</button>
@@ -443,9 +432,9 @@
     </div>
 
     <div id="guestBanner" class="guest-banner">
-      ✝ ውድ <span id="guestGreetingName">እንግዳችን</span>፣ በቅዱስ ቁርባንና በመንፈሳዊ ፕሮግራማችን ላይ እንዲገኙ በአክብሮት ተጋብዘዋል።
+      ✝ ውድ <span id="guestGreetingName">______</span>፣ በጥር 2 የቅዱስ ቁርባን ጋብቻ ሥነ-ሥርዓታችን ላይ ተገኝተው እንዲያጅቡን በተለየ ክብር ጠርተንዎታል!
       <span style="display:block;font-size:0.85rem;font-weight:400;margin-top:3px;">
-        Dear <span id="guestGreetingNameEn">Guest</span>, you are warmly invited to our sacred church ceremony.
+        Dear <span id="guestGreetingNameEn">______</span>, you are specially invited to accompany us at our Church Ceremony!
       </span>
     </div>
 
@@ -476,26 +465,19 @@
 
       <div class="media-pair">
         <div class="sacred-media-box">
-          <img src="mary-icon.jpg" alt="ቅድስት ድንግል ማርያም / St. Mary Icon" />
-          <div style="font-size:0.86rem; color:var(--gold-bright); font-weight:600;">
-            ✝ የቅዱስ ቁርባንና የመንፈሳዊ ሥርዓት ምልክት
-          </div>
+          <img src="mary-icon.jpg" alt="" />
         </div>
         <div class="sacred-media-box">
-          <img src="couple-habesha.jpg" alt="ባህላዊ ሙሽሮች / Habesha Couple" />
-          <div style="font-size:0.86rem; color:var(--text-muted); font-weight:600;">
-            ባህላዊ ሙሽሮች • Sacred Union
-          </div>
+          <img src="couple-habesha.jpg" alt="" />
         </div>
       </div>
 
       <div class="sacred-note">
-        <strong>✝ የፕሮግራሙ ማሳሰቢያ / Church Program Notice:</strong>
-        <span class="am-only" style="display:block; margin-top:4px;">
-          ይህ የጋብቻ ፕሮግራም ሙሉ በሙሉ በቤተክርስቲያን ሥርዓት የሚካሄድ ሲሆን፣ <strong>መዝሙር ብቻ</strong> የሚቀርብበት (ምንም ዓይነት ዘመናዊ ሙዚቃ የሌለበት) መንፈሳዊ ዝግጅት ነው።
+        <span class="am-only">
+          የአቶ በላይነህ አዲስ እና የወይዘሪት መልዕክተ ዮሐንስ የጋብቻ ሥነ-ሥርዓት በቤተክርስቲያን ተገኝታችሁ እንድትታደሙና የደስታችን ተካፋይ ትሆኑ ዘንድ በልዑል እግዚአብሔር ስም በአክብሮት ጠርተንዎታል።
         </span>
-        <span class="en-sub en-only" style="margin-top:4px;">
-          Please note that this is a sacred church program with <strong>mezmur only</strong> (no secular music).
+        <span class="en-sub en-only" style="margin-top: 6px;">
+          In the name of Almighty God, we cordially invite you to attend the church wedding ceremony of Mr. Belayneh Addis and Miss. Melikte Yohannes and share in our joy.
         </span>
       </div>
 
@@ -508,8 +490,7 @@
 
     <div class="section-title">
       <h2>
-        የቅዱስ ቁርባን ጋብቻ ሥነ-ሥርዓት እና የዕለቱ ፕሮግራም
-        <span class="en-sub">Holy Matrimony Date, Venue &amp; Program Outline</span>
+        የቅዱስ ቁርባን ጋብቻ ሥነ-ሥርዓት ቀን እና ቦታ <span class="en-sub">Church Ceremony Date &amp; Venue</span>
       </h2>
     </div>
 
@@ -525,16 +506,6 @@
       </div>
       <div class="detail-row">
         <strong>ቦታ / Venue:</strong> ካዛንቺስ ቅዱስ ኡራኤል ቤተክርስቲያን <span class="en-sub">(Kasanchis St. Urael Church, Addis Ababa)</span>
-      </div>
-
-      <div class="program-outline">
-        <strong style="color:var(--gold-bright);">የዕለቱ ዝግጅቶች ቅደም ተከተል (መዝሙር ብቻ) / Program Outline:</strong>
-        <ol>
-          <li><strong>ዝማሬ:</strong> የሙሽሮቹን አቀባበል በመዝሙርና የመክፈቻ መዝሙራት</li>
-          <li><strong>ትምህርት:</strong> ቃለ እግዚአብሔርና የጋብቻ ምክር</li>
-          <li><strong>ምሳ:</strong> የጋብቻ የምሳ ግብዣ</li>
-          <li><strong>ሌሎች:</strong> ምስጋና፣ የቡራኬ ሥነ-ሥርዓትና መዝጊያ</li>
-        </ol>
       </div>
 
       <div class="countdown" id="countdown-church">
@@ -561,7 +532,7 @@
 
     <section id="rsvp-section" class="section-title">
       <h2>
-        በጋብቻው ዕለት መገኘትዎን ያረጋግጡ <span class="en-sub">Confirm Your Attendance</span>
+        በጋብቻው ዕለት መገኘትዎን ያረጋግጡ <span class="en-sub">Confirm Your Attendance (ጥር)</span>
       </h2>
     </section>
 
