@@ -708,7 +708,7 @@
       const name = document.getElementById('guestName').value.trim();
       const phone = document.getElementById('guestPhone').value.trim();
       const attendance = document.getElementById('attendance').value;
-      const count = document.getElementById('guestCount').value;
+      const count = document.getElementById('guestCount')?.value || '1';
       const wish = document.getElementById('wishMessage').value.trim();
       const events = ['🍽️ Wedding Lunch Reception (ጥር 23 / Jan 31)'];
 
