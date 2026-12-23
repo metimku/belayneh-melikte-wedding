@@ -25,7 +25,7 @@
       --shadow-gold: 0 12px 32px rgba(212, 175, 55, 0.18);
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -429,6 +429,76 @@
     body.mode-en .am-only {
       display: none;
     }
+
+    /* Full-screen sacred thank-you overlay after RSVP */
+    .blessing-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background:
+        radial-gradient(circle at top, rgba(212, 175, 55, 0.22), rgba(18, 15, 8, 0.96) 72%),
+        url("mary-icon.jpg") center / cover no-repeat;
+      backdrop-filter: blur(6px);
+    }
+
+    .blessing-card {
+      width: 100%;
+      max-width: 480px;
+      background: linear-gradient(155deg, rgba(48, 35, 9, 0.95), rgba(18, 15, 8, 0.97));
+      border: 2px solid var(--gold-bright);
+      border-radius: 26px;
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.7), 0 0 36px rgba(255, 224, 130, 0.22);
+      position: relative;
+    }
+
+    .blessing-card::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px dashed rgba(255, 224, 130, 0.55);
+      border-radius: 20px;
+      pointer-events: none;
+    }
+
+    .blessing-frame {
+      width: 170px;
+      height: 210px;
+      margin: 0 auto 18px;
+      padding: 6px;
+      border-radius: 18px;
+      border: 2px solid var(--gold-bright);
+      background: rgba(18, 15, 8, 0.7);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+    }
+
+    .blessing-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 13px;
+      display: block;
+    }
+
+    .blessing-title {
+      font-size: clamp(1.45rem, 4vw, 2rem);
+      color: var(--gold-bright);
+      font-weight: 700;
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+
+    .blessing-text {
+      color: var(--text-light);
+      font-size: 0.98rem;
+      margin-bottom: 20px;
+    }
   </style>
 </head>
 <body class="mode-both">
@@ -551,21 +621,22 @@
           </div>
 
           <div class="form-group">
-            <label for="guestPhone">ስልክ ቁጥር / Phone Number</label>
-            <input type="tel" id="guestPhone" name="guestPhone" placeholder="+251 9..." />
+            <label for="guestPhone">ስልክ ቁጥር / Phone Number *</label>
+            <input type="tel" id="guestPhone" name="guestPhone" required placeholder="+251 9..." />
           </div>
 
           <div class="form-group">
             <label for="attendance">መገኘትዎን ያረጋግጡ / Attendance *</label>
             <select id="attendance" name="attendance" required>
+              <option value="" disabled selected>ይምረጡ / Select attendance</option>
               <option value="Attending (Tir 2 Church)">በደስታ ተገኝቼ አጅባለሁ / Joyfully Attending &amp; Accompanying</option>
               <option value="Not Attending (Tir 2 Church)">ይቅርታ መገኘት አልችልም / Regretfully Unable to Attend</option>
             </select>
           </div>
 
           <div class="form-group full">
-            <label for="wishMessage">መልካም ምኞትዎን ይጻፉልን</label>
-            <textarea id="wishMessage" name="wishMessage" rows="3" placeholder="እግዚአብሔር ትዳራችሁን ይባርክ! / May God bless your marriage!"></textarea>
+            <label for="wishMessage">መልካም ምኞትዎን ይጻፉልን *</label>
+            <textarea id="wishMessage" name="wishMessage" rows="3" required placeholder="እግዚአብሔር ትዳራችሁን ይባርክ! / May God bless your marriage!"></textarea>
           </div>
         </div>
 
@@ -648,19 +719,49 @@
       URL.revokeObjectURL(url);
     }
 
+    function showBlessingScreen(guestName) {
+      document.querySelector('.container').style.display = 'none';
+      document.getElementById('blessingOverlay')?.remove();
+
+      const overlay = document.createElement('div');
+      overlay.id = 'blessingOverlay';
+      overlay.className = 'blessing-overlay';
+      overlay.innerHTML = `
+        <div class="blessing-card">
+          <div class="blessing-frame">
+            <img src="mary-icon.jpg" alt="ቅድስት ድንግል ማርያም" onerror="this.onerror=null;this.src='couple-habesha.jpg';" />
+          </div>
+          <h1 class="blessing-title">በእግዚአብሔር ስም እናመሰግናለን</h1>
+          <p class="blessing-text">
+            እግዚአብሔር ይስጥልን <strong>${guestName}</strong>! ምዝገባዎ በአክብሮት ተቀብለናል። በሰርጋችን ቀን በጸሎትና በቡራኬ እንጠብቅዎታለን።
+            <span class="en-sub" style="margin-top:6px;">In the name of God, we thank you. Your RSVP has been received.</span>
+          </p>
+        </div>
+      `;
+      document.body.appendChild(overlay);
+    }
+
     const rsvpForm = document.getElementById('rsvpForm');
     const rsvpStatus = document.getElementById('rsvpStatus');
 
     rsvpForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const name = document.getElementById('guestName').value.trim();
-      const phone = document.getElementById('guestPhone').value.trim();
-      const attendance = document.getElementById('attendance').value;
+      const nameInput = document.getElementById('guestName');
+      const phoneInput = document.getElementById('guestPhone');
+      const attendanceSelect = document.getElementById('attendance');
+      const wishInput = document.getElementById('wishMessage');
+
+      const name = nameInput.value.trim();
+      const phone = phoneInput.value.trim();
+      const attendance = attendanceSelect.value.trim();
       const count = document.getElementById('guestCount')?.value || '1';
-      const wish = document.getElementById('wishMessage').value.trim();
+      const wish = wishInput.value.trim();
       const events = ['⛪ Church Special Accompaniment (ጥር 2 / Jan 10)'];
 
-      if (!name) return;
+      if (!name || !phone || !attendance || !wish) {
+        rsvpForm.reportValidity();
+        return;
+      }
 
       rsvpStatus.className = 'status-msg success';
       rsvpStatus.textContent = `እግዚአብሔር ይስጥልን ${name}! ማረጋገጫዎ ተልኳል። / Thank you ${name}, your RSVP is confirmed!`;
@@ -673,13 +774,16 @@
         });
         if (!res.ok) {
           rsvpStatus.textContent += ' (ማስታወሻ፡ ወደ Telegram መላክ አልተሳካም)';
+          return;
         }
       } catch {
         rsvpStatus.textContent += ' (ማስታወሻ፡ የኔትወርክ ችግር ስላጋጠመ ወደ Telegram አልደረሰም)';
+        return;
       }
 
       rsvpForm.reset();
       if (guestParam) document.getElementById('guestName').value = guestParam;
+      showBlessingScreen(name);
     });
   </script>
 </body>
