@@ -461,7 +461,9 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 24px;
+      padding: 20px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       background:
         radial-gradient(circle at top, rgba(212, 175, 55, 0.22), rgba(18, 15, 8, 0.96) 72%),
         url("mary-icon.jpg") center / cover no-repeat;
@@ -470,11 +472,15 @@
 
     .blessing-card {
       width: 100%;
-      max-width: 480px;
-      background: linear-gradient(155deg, rgba(48, 35, 9, 0.95), rgba(18, 15, 8, 0.97));
+      max-width: 500px;
+      max-height: calc(100dvh - 40px);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: auto;
+      background: linear-gradient(155deg, rgba(48, 35, 9, 0.96), rgba(18, 15, 8, 0.98));
       border: 2px solid var(--gold-bright);
       border-radius: 26px;
-      padding: 32px 24px;
+      padding: 28px 22px;
       text-align: center;
       box-shadow: 0 24px 64px rgba(0, 0, 0, 0.7), 0 0 36px rgba(255, 224, 130, 0.22);
       position: relative;
@@ -489,10 +495,19 @@
       pointer-events: none;
     }
 
+    .blessing-kicker {
+      font-size: 0.78rem;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
     .blessing-frame {
-      width: 170px;
-      height: 210px;
-      margin: 0 auto 18px;
+      width: 150px;
+      height: 185px;
+      margin: 0 auto 16px;
       padding: 6px;
       border-radius: 18px;
       border: 2px solid var(--gold-bright);
@@ -510,27 +525,26 @@
     }
 
     .blessing-title {
-      font-size: clamp(1.45rem, 4vw, 2rem);
+      font-size: clamp(1.35rem, 4vw, 1.85rem);
       color: var(--gold-bright);
       font-weight: 700;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       line-height: 1.35;
     }
 
     .blessing-text {
       color: var(--text-light);
-      font-size: 0.98rem;
+      font-size: 0.95rem;
       margin-bottom: 14px;
+      white-space: pre-line;
     }
 
-    .blessing-note {
-      background: rgba(255, 224, 130, 0.12);
-      border: 1px solid var(--border-gold);
-      border-radius: 14px;
-      padding: 11px 14px;
-      color: var(--gold-bright);
-      font-size: 0.9rem;
+    .blessing-text-en {
+      color: var(--text-muted);
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.88rem;
       margin-bottom: 18px;
+      white-space: pre-line;
     }
 
     .blessing-actions {
@@ -542,12 +556,13 @@
     .my-reservation-box {
       margin-top: 14px;
       text-align: left;
-      background: rgba(18, 15, 8, 0.88);
+      background: rgba(18, 15, 8, 0.92);
       border: 1px solid var(--gold-bright);
       border-radius: 14px;
       padding: 14px 16px;
       font-size: 0.9rem;
       color: var(--text-light);
+      overflow-wrap: anywhere;
     }
 
     .my-reservation-box h3 {
@@ -557,7 +572,7 @@
     }
 
     .my-reservation-row {
-      margin-bottom: 5px;
+      margin-bottom: 6px;
     }
 
     .my-reservation-row strong {
@@ -583,7 +598,7 @@
       </span>
       <div id="bannerReservationBar" class="banner-reservation-bar">
         <button type="button" class="btn-banner-reservation" id="openMyReservationFromBanner">
-          See your Reservation
+          የምዝገባ መረጃዬን ለማየት | View My RSVP
         </button>
       </div>
     </div>
@@ -826,7 +841,7 @@
       if (!saved) {
         container.innerHTML = `
           <div class="my-reservation-box">
-            <h3>See your Reservation</h3>
+            <h3>የምዝገባ መረጃዬ | My RSVP</h3>
             <div class="my-reservation-row">በዚህ መሣሪያ የተቀመጠ ምዝገባ አልተገኘም። / No reservation found on this device.</div>
           </div>
         `;
@@ -835,7 +850,7 @@
 
       container.innerHTML = `
         <div class="my-reservation-box">
-          <h3>የእርስዎ ምዝገባ / Your Reservation</h3>
+          <h3>የምዝገባ መረጃዬ | My RSVP</h3>
           <div class="my-reservation-row"><strong>ስም / Name:</strong> ${escapeHtml(saved.name || '')}</div>
           <div class="my-reservation-row"><strong>ስልክ / Phone:</strong> ${escapeHtml(saved.phone || '')}</div>
           <div class="my-reservation-row"><strong>መርሃ ግብር / Event:</strong> ጥር 2 (St. Urael Church)</div>
@@ -848,36 +863,34 @@
     function closeBlessingScreen() {
       document.getElementById('blessingOverlay')?.remove();
       document.querySelector('.container').style.display = '';
+      document.body.style.overflow = '';
       refreshBannerReservationBar();
     }
 
     function showBlessingScreen(guestName, telegramOk = true, openDetailsInitially = false) {
       document.querySelector('.container').style.display = 'none';
+      document.body.style.overflow = 'hidden';
       document.getElementById('blessingOverlay')?.remove();
 
       const overlay = document.createElement('div');
       overlay.id = 'blessingOverlay';
       overlay.className = 'blessing-overlay';
       overlay.innerHTML = `
-        <div class="blessing-card">
+        <div class="blessing-card" role="dialog" aria-modal="true" aria-label="RSVP Confirmation Message">
+          <div class="blessing-kicker">RSVP Confirmation Message</div>
           <div class="blessing-frame">
             <img src="mary-icon.jpg" alt="ቅድስት ድንግል ማርያም" onerror="this.onerror=null;this.src='couple-habesha.jpg';" />
           </div>
-          <h1 class="blessing-title">በእግዚአብሔር ስም እናመሰግናለን</h1>
-          <p class="blessing-text">
-            እግዚአብሔር ይስጥልን <strong>${escapeHtml(guestName)}</strong>! ምዝገባዎ በአክብሮት ተቀብለናል።
-            <span class="en-sub" style="margin-top:6px;">In the name of God, we thank you. Your RSVP has been received.</span>
-          </p>
-          <div class="blessing-note">
-            ምዝገባዎ ደርሶናል — ተጨማሪ ምዝገባ መላክ አያስፈልግዎትም።
-            <span class="en-sub" style="margin-top:3px;">Your reservation has been received; no need to submit additional reservations.</span>
-          </div>
+          <h1 class="blessing-title">በእግዚአብሔር ስም እናመሰግናለን!</h1>
+          <p class="blessing-text">ምዝገባዎ በተሳካ ሁኔታ ተጠናቋል። በድጋሚ መመዝገብ አያስፈልግዎትም። የምዝገባ መረጃዎን ከታች በሚገኘው ቁልፍ በመጫን ማየት ይችላሉ።</p>
+          <p class="blessing-text-en">In the name of God, we thank you!
+Your RSVP has been successfully received and confirmed. There is no need to submit another reservation. You may review your reservation or revisit the invitation details using the buttons below.</p>
           <div class="blessing-actions">
             <button type="button" class="btn-outline-brown" id="seeMyReservationBtn">
-              See your Reservation <span class="en-sub">የእርስዎን ምዝገባ ይመልከቱ</span>
+              የምዝገባ መረጃዬን ለማየት | View My RSVP
             </button>
             <button type="button" class="btn-brown" id="backToInvitationBtn">
-              ወደ ግብዣ ገጽ ይመለሱ <span class="en-sub">View Invitation</span>
+              የጥሪ ካርዱን ለማየት | View Invitation
             </button>
           </div>
           <div id="myReservationMount"></div>
@@ -886,14 +899,17 @@
       `;
       document.body.appendChild(overlay);
 
+      const card = overlay.querySelector('.blessing-card');
       const mount = document.getElementById('myReservationMount');
       document.getElementById('seeMyReservationBtn').addEventListener('click', () => {
         renderOwnReservationInto(mount);
+        mount.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       });
       document.getElementById('backToInvitationBtn').addEventListener('click', closeBlessingScreen);
 
       if (openDetailsInitially) {
         renderOwnReservationInto(mount);
+        card.scrollTop = card.scrollHeight;
       }
     }
 
