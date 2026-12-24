@@ -375,6 +375,13 @@
       font-family: inherit;
     }
 
+    .rsvp-note-hint {
+      text-align: center;
+      margin-top: 12px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
     .form-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -726,9 +733,15 @@
 
         <div class="btn-group" style="margin-top: 18px;">
           <button type="submit" class="btn-brown">
-            ማረጋገጫ ላክ / Submit RSVP
+            ማረጋገጫ ላክ <span class="en-sub">Submit RSVP</span>
+          </button>
+          <button type="button" class="btn-outline-brown" id="openMyReservationFromForm">
+            ምዝገባዬን ለማየት <span class="en-sub">View My RSVP</span>
           </button>
         </div>
+        <p class="rsvp-note-hint">
+          Already registered? Please view your RSVP instead of submitting another one.
+        </p>
       </form>
 
       <div id="rsvpStatus" class="status-msg"></div>
@@ -914,6 +927,11 @@ Your RSVP has been successfully received and confirmed. There is no need to subm
     }
 
     document.getElementById('openMyReservationFromBanner')?.addEventListener('click', () => {
+      const saved = getOwnReservation();
+      showBlessingScreen(saved?.name || guestParam || 'እንግዳ', true, true);
+    });
+
+    document.getElementById('openMyReservationFromForm')?.addEventListener('click', () => {
       const saved = getOwnReservation();
       showBlessingScreen(saved?.name || guestParam || 'እንግዳ', true, true);
     });
