@@ -17,7 +17,7 @@ export default async function handler(req, res) {
   }
 
   const cleanText = [
-    '💍 አዲስ RSVP — በላይነህ & መልዕክቴ ሠርግ',
+    '💍 አዲስ RSVP — በላይነህ & መልዕክተ ሠርግ',
     `👤 ስም: ${name.trim()}`,
     `📞 ስልክ: ${(phone || 'አልተጠቀሰም').trim()}`,
     `✅ ሁኔታ: ${attendance || 'Attending'}`,
